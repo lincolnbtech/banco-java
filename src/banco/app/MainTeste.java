@@ -25,10 +25,12 @@ public class MainTeste {
         // Conta Corrente 2 - Deposito
         cC2.extrato();
         cC2.depositar(0);
+        cC2.extrato();
 
         // Conta Corrente 3 - Deposito
         cC3.extrato();
         cC3.depositar(-50);
+        cC3.extrato();
 
         // Conta Corrente 4 - Sacar
         cC4.extrato();
@@ -43,29 +45,35 @@ public class MainTeste {
         // Conta Corrente 6 - Sacar
         cC6.extrato();
         cC6.sacar(998);
+        cC6.extrato();
 
         // Conta Corrente 7a - Sacar
         cC7a.extrato();
         cC7a.sacar(0);
+        cC7a.extrato();
 
 
         // Conta Corrente 7b - Sacar
         cC7b.extrato();
         cC7b.sacar(-1);
+        cC7b.extrato();
 
 
         // Conta Corrente 7c - Sacar
         cC7c.extrato();
         cC7c.sacar(-2.5);
+        cC7c.extrato();
 
 
         // Conta Corrente 7d - Sacar
         cC7d.extrato();
         cC7d.sacar(-10);
+        cC7d.extrato();
 
 
         // Conta Corrente 8 - Sacar
         cC8.extrato();
         cC8.sacar(1000);
+        cC8.extrato();
     }
 }

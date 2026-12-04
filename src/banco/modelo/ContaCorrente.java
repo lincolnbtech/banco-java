@@ -13,12 +13,12 @@ public class ContaCorrente extends Conta {
         System.out.println("Deposito na Conta Corrente...");
 
         if (valor > 0) {
-            System.out.println("No valor de R$" + valor);
+            System.out.println("Valor: R$" + valor);
             return super.depositar(valor);
-        } else if (valor <= 0){
-            System.out.println("Deposito Recusado");
-            System.out.println("Deposito somente acima de R$00,00");
         }
+        System.out.println("Deposito Recusado");
+        System.out.println("Deposito somente acima de R$00,00");
+
         return super.depositar(0);
     }
 
@@ -29,11 +29,11 @@ public class ContaCorrente extends Conta {
 
         // Valor total com a Taxa e Verificação para cobrar taxa sem valor
         double totalValorComTaxa = valor + taxaSaque;
-        if (valor <= 0){
+        if (valor <= 0) {
             totalValorComTaxa = 0;
         }
 
-        // verificação de valor de saque sobre valor que tem no saldo.
+        // verificação de saldo
         if (totalValorComTaxa > 0 && totalValorComTaxa <= getSaldo()) {
             System.out.println("Realizando saque no valor de R$" + valor);
 
@@ -48,5 +48,9 @@ public class ContaCorrente extends Conta {
             System.out.println("Valor inválido!");
         }
         return super.sacar(0);
+    }
+
+    @Override
+    public void rendimento() {
     }
 }

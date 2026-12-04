@@ -1,9 +1,10 @@
 package banco.modelo;
 
 public abstract class Conta {
-    protected String titular;
-    protected int numero;
-    protected double saldo;
+    private String titular;
+    private int numero;
+    private double saldo;
+
 
     public Conta(String titular, int numero, double saldo) {
         this.titular = titular;
@@ -16,7 +17,6 @@ public abstract class Conta {
         System.out.println("Titular: " + this.titular);
         System.out.println("Numero da Conta: CT-00" + this.numero);
         System.out.println("Saldo: R$" + this.saldo);
-        System.out.println("----------------------------");
     }
 
     public double depositar(double valor) {
@@ -26,6 +26,15 @@ public abstract class Conta {
     public double sacar(double valor) {
         return this.saldo -= valor;
     }
+
+    protected double montante(double valor) {
+        if (valor > 0) {
+            return this.saldo += valor;
+        }
+        return valor;
+    }
+
+    public abstract void rendimento();
 
 
     public String getTitular() {
