@@ -27,11 +27,11 @@ public abstract class Conta {
         return this.saldo -= valor;
     }
 
-    protected double montante(double valor) {
+    protected double adicionarAoSaldo(double valor) {
         if (valor > 0) {
             return this.saldo += valor;
         }
-        return valor;
+        return saldo;
     }
 
     public abstract void rendimento();

@@ -1,7 +1,7 @@
 package banco.modelo;
 
 public class ContaPoupanca extends Conta {
-    private static final double taxaRendimentoDeposito = 0.005;
+    private static final double TAXA_RENDIMENTO = 0.005;
     private double rendimento;
 
     public ContaPoupanca(String titular, int numero, double saldo) {
@@ -12,8 +12,8 @@ public class ContaPoupanca extends Conta {
     public void rendimento() {
         // validar saldo
         if (getSaldo() != 0) {
-            rendimento = getSaldo() * taxaRendimentoDeposito;
-            double montante = montante(rendimento);
+            rendimento = getSaldo() * TAXA_RENDIMENTO;
+            adicionarAoSaldo(rendimento);
             System.out.println("rendimento: R$" + this.rendimento);
         }
     }
@@ -54,7 +54,7 @@ public class ContaPoupanca extends Conta {
 
     @Override
     public void extrato() {
-        System.out.println("------Extrato Bancario------");
+        System.out.println("------Extrato Conta Poupança------");
         System.out.println("Titular: " + getTitular());
         System.out.println("Numero da Conta: CT-00" + getNumero());
         System.out.println("Saldo: R$" + getSaldo());
