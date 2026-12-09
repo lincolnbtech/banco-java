@@ -34,6 +34,22 @@ public abstract class Conta {
         return saldo;
     }
 
+    public void transferir(Conta destino, double valor) {
+        double saldoAntes = getSaldo();
+        this.sacar(valor);
+        if (valor <= saldoAntes) {
+            if (valor <= 0) {
+                System.out.println("Tente sacar novamento com valor correndente a maior que 0.");
+            } else {
+                destino.depositar(valor);
+                System.out.println("Transferência realizada!");
+            }
+        } else {
+            System.out.println("Transferência recusada!");
+
+        }
+    }
+
     public abstract void rendimento();
 
 
@@ -48,4 +64,6 @@ public abstract class Conta {
     public double getSaldo() {
         return saldo;
     }
+
+
 }
