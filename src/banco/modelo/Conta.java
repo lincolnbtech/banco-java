@@ -37,7 +37,7 @@ public abstract class Conta {
     public void transferir(Conta destino, double valor) {
         double saldoAntes = getSaldo();
         this.sacar(valor);
-        if (valor <= saldoAntes) {
+        if (getSaldo() < saldoAntes) {
             if (valor <= 0) {
                 System.out.println("Tente sacar novamento com valor correndente a maior que 0.");
             } else {

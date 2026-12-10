@@ -54,5 +54,16 @@ public class MainTeste03 {
         contaCorrente5.extrato();
         contaPoupanca5.extrato();
 
+
+        System.out.println("-_-_-_-_-_-_-_-_-_-_-_-_-_");
+
+        //caso 6
+        ContaCorrente contaCorrente6 = new ContaCorrente("lincoln", 1, 1000);
+        ContaPoupanca contaPoupanca6 = new ContaPoupanca("Julia", 2, 200);
+
+        contaCorrente6.transferir(contaPoupanca6,999);
+        contaCorrente6.extrato();
+        contaPoupanca6.extrato();
+
     }
 }
