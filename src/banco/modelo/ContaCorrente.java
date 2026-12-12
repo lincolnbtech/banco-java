@@ -2,7 +2,6 @@ package banco.modelo;
 
 public class ContaCorrente extends Conta {
     private static final double taxaSaque = 2.50;
-    private ContaPoupanca contaPoupanca;
 
     public ContaCorrente(String titular, int numero, double saldo) {
         super(titular, numero, saldo);
@@ -55,9 +54,4 @@ public class ContaCorrente extends Conta {
     public void rendimento() {
     }
 
-    @Override
-    public void transferir(Conta destino, double valor) {
-        super.transferir(destino, valor);
-
-    }
 }

@@ -3,7 +3,6 @@ package banco.modelo;
 public class ContaPoupanca extends Conta {
     private static final double TAXA_RENDIMENTO = 0.005;
     private double rendimento;
-    private ContaCorrente contaCorrente;
 
     public ContaPoupanca(String titular, int numero, double saldo) {
         super(titular, numero, saldo);
@@ -59,11 +58,6 @@ public class ContaPoupanca extends Conta {
         System.out.println("Titular: " + getTitular());
         System.out.println("Numero da Conta: CT-00" + getNumero());
         System.out.println("Saldo: R$" + getSaldo());
-    }
-
-    @Override
-    public void transferir(Conta destino, double valor) {
-        super.transferir(destino, valor);
     }
 
     public double getRendimento() {
