@@ -1,5 +1,7 @@
 package banco.modelo;
 
+import java.util.List;
+
 public abstract class Conta {
     private String titular;
     private int numero;
@@ -48,6 +50,16 @@ public abstract class Conta {
         } else {
             System.out.println("Transferência recusada!");
         }
+    }
+
+    public static Conta buscar(List<Conta> contas, int numero) {
+        for (Conta conta : contas) {
+            if(conta.getNumero() == numero){
+                return conta;
+            }
+        }
+        System.out.println("Conta não encontrada.");
+        return null;
     }
 
     public abstract void rendimento();

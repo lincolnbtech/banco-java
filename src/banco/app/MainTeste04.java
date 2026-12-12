@@ -32,5 +32,11 @@ public class MainTeste04 {
             System.out.println(conta);
         }
         System.out.println("Total: R$" + total);
+
+        System.out.println("----------------");
+        Conta achada = Conta.buscar(contas, 99);
+        if (achada != null) {
+            System.out.println(achada);
+        }
     }
 }
