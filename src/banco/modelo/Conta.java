@@ -34,31 +34,36 @@ public abstract class Conta {
         return saldo;
     }
 
+    @Override
+    public String toString() {
+        return getClass().getSimpleName() + " | " + getTitular() + " | CT-00" + getNumero() + " | R$" + getSaldo();
+    }
+
     public void transferir(Conta destino, double valor) {
         double saldoAntes = getSaldo();
         this.sacar(valor);
         if (getSaldo() < saldoAntes) {
             destino.depositar(valor);
             System.out.println("Transferência realizada!");
-    } else {
-        System.out.println("Transferência recusada!");
+        } else {
+            System.out.println("Transferência recusada!");
+        }
     }
-}
 
-public abstract void rendimento();
+    public abstract void rendimento();
 
 
-public String getTitular() {
-    return titular;
-}
+    public String getTitular() {
+        return titular;
+    }
 
-public int getNumero() {
-    return numero;
-}
+    public int getNumero() {
+        return numero;
+    }
 
-public double getSaldo() {
-    return saldo;
-}
+    public double getSaldo() {
+        return saldo;
+    }
 
 
 }
